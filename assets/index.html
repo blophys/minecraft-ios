@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Minecraft">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Minecraft</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="sky"></canvas>
+  <canvas id="gl"></canvas>
+  <div id="damage"></div>
+  <div id="underwater"></div>
+
+  <div id="hud" class="hidden">
+    <div id="crosshair"><i></i><i></i></div>
+    <div id="top-left">
+      <div id="mode-tag">SURVIVAL • OVERWORLD</div>
+    </div>
+    <div id="bossbar" class="hidden"><span id="boss-name">ENDER DRAGON</span><div class="bbar"><i id="boss-fill"></i></div></div>
+    <div id="top-right">
+      <button id="btn-inv-hud" class="mini" title="Inventory &amp; Crafting (E)">🎒</button>
+      <button id="btn-settings-hud" class="mini" title="Options">⚙</button>
+      <button id="btn-sound" class="mini" title="Sound (M)">🔊</button>
+      <button id="btn-menu" class="mini" title="Pause (Esc)">☰</button>
+    </div>
+    <div id="breakbar"><i></i></div>
+    <div id="bottom-hud">
+      <div id="item-name"></div>
+      <div id="air" class="hidden"></div>
+      <div id="bars">
+        <div id="hearts"></div>
+        <div id="hunger"></div>
+      </div>
+      <div id="hotbar"></div>
+    </div>
+    <div id="toast"></div>
+    <div id="debug" class="hidden"></div>
+    <div id="hint">Drag on the right side to look around</div>
+  </div>
+
+  <div id="joystick" class="hidden"><div id="stick"><i></i></div></div>
+
+  <div id="touch" class="hidden">
+    <button id="btn-jump" class="tbtn">JUMP</button>
+    <button id="btn-break" class="tbtn">MINE</button>
+    <button id="btn-place" class="tbtn">USE</button>
+    <button id="btn-fly" class="tbtn small hidden">FLY</button>
+    <button id="btn-down" class="tbtn small hidden">DOWN</button>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="menu-inner">
+      <div class="logo-wrap">
+        <h1 class="logo">MINECRAFT</h1>
+        <span id="splash" class="splash">Now in WebGL!</span>
+      </div>
+      <p class="sub">VOXEL EDITION &nbsp;•&nbsp; iOS / ANDROID / PC</p>
+      <div class="menu-box">
+        <label class="lbl">WORLD SEED</label>
+        <div class="seedrow">
+          <input id="seed" type="text" maxlength="18" spellcheck="false" autocomplete="off">
+          <button id="btn-dice" class="mini2" title="Random Seed">🎲</button>
+        </div>
+        <div class="modes">
+          <button class="mode on" data-mode="survival">GAME MODE: SURVIVAL</button>
+          <button class="mode" data-mode="creative">GAME MODE: CREATIVE</button>
+        </div>
+        <button id="btn-continue" class="big hidden">Continue Saved World</button>
+        <button id="btn-play" class="big">Play</button>
+        <div class="row2">
+          <button id="btn-new" class="big alt">Create New World</button>
+          <button id="btn-menu-settings" class="big alt">Options...</button>
+        </div>
+        <p class="tip">PC: WASD Move • Mouse Look • LMB Mine/Attack • RMB Place/Use • E Inventory<br>Mobile (iOS/Android): Left Joystick • Right Drag Look</p>
+      </div>
+      <p class="ver">Minecraft WebGL 1.21 • Survival, Crafting, Mobs &amp; Biomes</p>
+    </div>
+  </div>
+
+  <div id="loading" class="screen hidden">
+    <div class="load-inner">
+      <h2>Building Terrain</h2>
+      <div class="bar"><i id="loadbar"></i></div>
+      <p id="loadtext">Generating chunks…</p>
+      <p class="tip" id="loadtip">Tip: Craft a wooden pickaxe to mine stone and ores faster.</p>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="pause-inner">
+      <h2>Game Menu</h2>
+      <button id="btn-resume" class="big">Back to Game</button>
+      <button id="btn-save" class="big alt">Save World</button>
+      <button id="btn-pause-mode" class="big alt">Game Mode: Survival</button>
+      <button id="btn-pause-dim" class="big alt">Travel: Nether / End</button>
+      <button id="btn-pause-settings" class="big alt">Options...</button>
+      <button id="btn-tomenu" class="big alt">Save and Quit to Title</button>
+      <button id="btn-exit" class="big danger hidden">Quit Game</button>
+      <p class="tip">World progress is saved automatically.</p>
+    </div>
+  </div>
+
+  <div id="inventory" class="screen hidden">
+    <div class="inv-inner">
+      <div class="inv-head">
+        <h2 id="inv-title">Inventory</h2>
+        <div class="inv-tabs">
+          <button id="tab-items" class="tab on">Items</button>
+          <button id="tab-craft" class="tab">Crafting</button>
+          <button id="btn-inv-close" class="mini">✕</button>
+        </div>
+      </div>
+      <p class="tip" id="inv-tip">Click an item to move it to your active hotbar slot.</p>
+      <div id="inv-grid"></div>
+      <div id="craft-list" class="hidden"></div>
+    </div>
+  </div>
+
+  <div id="settings" class="screen hidden">
+    <div class="set-inner">
+      <div class="inv-head">
+        <h2>Options</h2>
+        <button id="btn-set-close" class="mini">✕</button>
+      </div>
+      <div class="set-list">
+        <label class="set-row">
+          <span>Render Distance: <b id="val-dist">4</b> chunks</span>
+          <input id="set-dist" type="range" min="3" max="7" step="1" value="4">
+        </label>
+        <label class="set-row">
+          <span>Sensitivity: <b id="val-sens">1.0x</b></span>
+          <input id="set-sens" type="range" min="0.4" max="2.5" step="0.1" value="1.0">
+        </label>
+        <label class="set-row chk">
+          <span>Smooth Lighting (AO &amp; Block Light)</span>
+          <input id="set-ao" type="checkbox" checked>
+        </label>
+        <label class="set-row chk">
+          <span>Auto-Jump</span>
+          <input id="set-autojump" type="checkbox">
+        </label>
+        <label class="set-row">
+          <span>Touch Controls</span>
+          <select id="set-touch">
+            <option value="auto">Auto (Mobile)</option>
+            <option value="on">Always On</option>
+            <option value="off">Off (PC)</option>
+          </select>
+        </label>
+      </div>
+      <button id="btn-set-done" class="big">Done</button>
+    </div>
+  </div>
+
+  <div id="dead" class="screen hidden">
+    <div class="dead-inner">
+      <h2>You Died!</h2>
+      <p id="dead-info">Fell from a high place.</p>
+      <button id="btn-respawn" class="big">Respawn</button>
+      <button id="btn-dead-menu" class="big alt">Title Screen</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/noise.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/world.js"></script>
+<script src="js/mobs.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/player.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+build/tmp/
+build/debug.keystore
+ios/build/
+ios/Minecraft.xcodeproj/
+ios/Payload/
+ios/*.ipa

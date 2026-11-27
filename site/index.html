@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" type="image/png" href="play/icon-192.png">
+<link rel="apple-touch-icon" href="play/icon-192.png">
+<title>Minecraft WebGL — Download for iOS, Android &amp; PC</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;color:#fff;
+    font-family:"Courier New",ui-monospace,monospace;
+    background:linear-gradient(180deg,#2e6fd1 0%,#78b6eb 42%,#2a4d26 42.1%,#182b18 100%);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  .wrap{width:min(760px,100%);display:flex;flex-direction:column;gap:16px}
+  .hero{
+    background:rgba(16,20,28,.88);border:3px solid #000;
+    box-shadow:inset 3px 3px 0 #555,inset -3px -3px 0 #111,0 18px 40px rgba(0,0,0,.55);
+    padding:24px;text-align:center;
+  }
+  .brand{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+  .brand img{width:64px;height:64px;border:3px solid #000;image-rendering:pixelated}
+  h1{
+    margin:0;font-family:Impact,"Arial Black",sans-serif;font-size:clamp(34px,7vw,56px);
+    letter-spacing:3px;color:#d6dcd4;
+    text-shadow:0 4px 0 #6b7268,0 8px 0 #353933,0 10px 14px rgba(0,0,0,.85);
+  }
+  .tag{margin:8px 0 18px;font-size:13px;color:#b7dfb0;font-weight:bold;letter-spacing:1px}
+  .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 16px;text-decoration:none;color:#fff;font-weight:bold;font-size:15px;
+    border:3px solid #000;cursor:pointer;font-family:inherit;
+    text-shadow:2px 2px 0 rgba(0,0,0,.55);
+  }
+  .btn.green{background:#5b8b49;box-shadow:inset 3px 3px 0 #8ed077,inset -3px -3px 0 #345628}
+  .btn.green:hover{background:#699e55}
+  .btn.blue{background:#476fa8;box-shadow:inset 3px 3px 0 #7aa6e0,inset -3px -3px 0 #284266}
+  .btn.blue:hover{background:#5380bf}
+  .btn.gray{background:#6f6f6f;box-shadow:inset 3px 3px 0 #a8a8a8,inset -3px -3px 0 #3d3d3d}
+  .btn.gray:hover{background:#7e7e7e}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .card{
+    background:rgba(16,20,28,.88);border:3px solid #000;
+    box-shadow:inset 2px 2px 0 #4a4a4a,inset -2px -2px 0 #141414;
+    padding:16px;font-size:13px;line-height:1.55;
+  }
+  .card h2{margin:0 0 8px;font-size:15px;color:#ffe666;text-shadow:2px 2px 0 #000}
+  .card ol{margin:0;padding-left:18px;color:#dce6f2}
+  .card li{margin-bottom:5px}
+  .feats{font-size:12px;color:#b8c8d8;margin-top:12px}
+  .urlbar{
+    margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+    font-size:12px;color:#cfe2f5;
+  }
+  code{background:#090d14;border:1px solid #3c4e66;padding:4px 8px;color:#9de68a}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="brand">
+        <img src="play/icon-192.png" alt="Minecraft Icon">
+        <h1>MINECRAFT</h1>
+      </div>
+      <p class="tag">VOXEL EDITION &bull; PLAY &amp; DOWNLOAD ON iOS, ANDROID &amp; PC</p>
+
+      <div class="actions">
+        <a class="btn green" href="play/index.html">▶ Play / Install on iOS &amp; PC</a>
+        <a class="btn blue" href="Minecraft.apk" download="Minecraft.apk">⬇ Download Android (.apk)</a>
+        <button id="copy-btn" class="btn gray" type="button">🔗 Copy Link</button>
+      </div>
+
+      <div class="urlbar">
+        <span>Current URL:</span>
+        <code id="cur-url"></code>
+      </div>
+      <p class="feats">Includes: Survival &amp; Creative &bull; Smooth AO + Torch Lighting &bull; 4 Biomes &bull; 29 Crafting Recipes &bull; Pigs, Cows, Sheep, Zombies &amp; Creepers &bull; TNT &bull; Offline Save</p>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h2>📱 iPhone / iPad (iOS)</h2>
+        <ol>
+          <li>Open this website in <b>Safari</b> on your iPhone/iPad.</li>
+          <li>Tap <b>Play / Install on iOS &amp; PC</b> above.</li>
+          <li>Tap Safari's <b>Share</b> button (square with up arrow).</li>
+          <li>Tap <b>Add to Home Screen</b> — it installs as a fullscreen app (works offline over HTTPS!).</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>🤖 Android</h2>
+        <ol>
+          <li>Tap <b>Download Android (.apk)</b> above.</li>
+          <li>Open the downloaded <code>Minecraft.apk</code> file.</li>
+          <li>Allow <i>Install unknown apps</i> if prompted, then tap <b>Install</b>.</li>
+          <li>Or play instantly in Chrome via <b>Play</b>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>💻 Windows / Mac (PC)</h2>
+        <ol>
+          <li>Click <b>Play / Install on iOS &amp; PC</b>.</li>
+          <li>Use <b>WASD</b> to move, <b>Mouse</b> to look, <b>LMB</b> to mine/attack, <b>RMB</b> to place/use.</li>
+          <li>Press <b>E</b> for Inventory &amp; Crafting, <b>F</b> to fly in Creative.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const u = location.href;
+    document.getElementById('cur-url').textContent = u;
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(u);
+        document.getElementById('copy-btn').textContent = '✓ Link Copied!';
+      } catch (e) {
+        prompt('Copy this link:', u);
+      }
+    });
+  </script>
+</body>
+</html>
