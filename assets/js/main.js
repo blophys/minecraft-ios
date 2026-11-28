@@ -1013,7 +1013,14 @@ const Main = {
 };
 
 window.addEventListener('DOMContentLoaded', () => {
-  Main.init();
+  try {
+    Main.init();
+  } catch (err) {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#180b0b;color:#ffd0d0;border:2px solid #f55;padding:16px;font:14px monospace;overflow:auto';
+    box.textContent = 'Init error: ' + (err && err.stack ? err.stack : err);
+    document.body.appendChild(box);
+  }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
