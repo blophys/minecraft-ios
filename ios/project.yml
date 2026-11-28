@@ -10,10 +10,11 @@ targets:
     sources:
       - path: AppDelegate.swift
       - path: ViewController.swift
-    resources:
       - path: Assets.xcassets
+        buildPhase: resources
       - path: ../assets
         type: folder
+        buildPhase: resources
     info:
       path: Info.plist
     settings:

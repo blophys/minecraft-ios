@@ -37,8 +37,15 @@ jobs:
         working-directory: ios
         run: |
           APP="build/Build/Products/Release-iphoneos/Minecraft.app"
-          test -f "$APP/assets/index.html" || test -f "$APP/index.html"
           ls -la "$APP"
+          if [ ! -f "$APP/assets/index.html" ]; then
+            echo "Copying ../assets into $APP/assets"
+            cp -R ../assets "$APP/assets"
+          fi
+          test -f "$APP/assets/index.html"
+          test -f "$APP/assets/js/main.js"
+          test -f "$APP/assets/css/style.css"
+          ls -la "$APP/assets"
           mkdir -p Payload
           cp -R "$APP" Payload/Minecraft.app
           zip -qry Minecraft.ipa Payload
